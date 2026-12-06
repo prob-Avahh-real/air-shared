@@ -49,12 +49,3 @@ credentials.json
 # OS & logs
 *.log
 Thumbs.db
-
-
-# Build, cache & secret exclusions
-.npm-cache/
-.build/
-android/app/build/
-android/build/
-android/.gradle/
-.venv/
