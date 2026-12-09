@@ -1,0 +1,104 @@
+{
+  "name": "air-harmonica",
+  "version": "1.1.0",
+  "description": "空气口琴 — 气流即发声、连续对孔、弯音与宽嘴和弦",
+  "instrument": "harmonica",
+  "model": {
+    "mouth": "continuous lateral position along comb (hole 1–10)",
+    "breath": "signed airflow: blow / draw / idle — intensity drives volume and bend",
+    "bend": "draw holes 1–6 and blow holes 8–10; excess pressure lowers pitch",
+    "chord": "wide embouchure sounds primary ±1 neighbors"
+  },
+  "gestures": {
+    "ring_or_phone": {
+      "tilt_left_right_gamma": {
+        "action": "mouth_position",
+        "range_deg": [
+          -45,
+          45
+        ],
+        "maps_to": "hole 1–10 continuous",
+        "throttle_frames": 2
+      },
+      "tilt_forward_beta": {
+        "action": "blow",
+        "deadzone_deg": 8,
+        "note": "deviation below calibrated neutral = blow; intensity from angle"
+      },
+      "tilt_back_beta": {
+        "action": "draw",
+        "deadzone_deg": 8,
+        "note": "deviation above calibrated neutral = draw; return to deadzone = stop"
+      },
+      "shake": {
+        "action": "toggle_mute",
+        "threshold_deg": 22
+      }
+    },
+    "cane": {
+      "swing": {
+        "action": "hand_wah",
+        "threshold": 2,
+        "throttle_frames": 6
+      },
+      "tap": {
+        "action": "tongue_stop",
+        "accel_spike": 8,
+        "throttle_frames": 6
+      }
+    }
+  },
+  "keys": [
+    {
+      "id": "c",
+      "label": "C 调",
+      "tonic": "C"
+    },
+    {
+      "id": "g",
+      "label": "G 调",
+      "tonic": "G"
+    },
+    {
+      "id": "a",
+      "label": "A 调",
+      "tonic": "A"
+    },
+    {
+      "id": "blues",
+      "label": "蓝调",
+      "tonic": "C"
+    }
+  ],
+  "holes": 10,
+  "breath": [
+    "blow",
+    "draw"
+  ],
+  "bend_max_semitones": {
+    "blow": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    "draw": [
+      2,
+      3,
+      3.5,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

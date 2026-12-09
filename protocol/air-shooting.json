@@ -1,0 +1,122 @@
+{
+  "name": "air-shooting",
+  "version": "1.0.0",
+  "description": "空气射击手势、武器与靶场协议",
+  "gestures": {
+    "ring": {
+      "aim": {
+        "action": "aim",
+        "mode": "absolute",
+        "beta_range_deg": [
+          -45,
+          45
+        ],
+        "gamma_range_deg": [
+          -45,
+          45
+        ],
+        "throttle_frames": 2
+      },
+      "shake": {
+        "action": "toggle_mute",
+        "threshold_deg": 20,
+        "throttle_frames": 8
+      }
+    },
+    "cane": {
+      "swing": {
+        "action": "reload",
+        "threshold": 3,
+        "throttle_frames": 6
+      },
+      "tap": {
+        "action": "fire",
+        "accel_spike": 8,
+        "throttle_frames": 6
+      }
+    }
+  },
+  "weapons": [
+    {
+      "id": "pistol",
+      "label": "手枪",
+      "mag": 8,
+      "spread": 0.06,
+      "recoil": 0.08,
+      "cooldown": 0.22,
+      "damage_scale": 1
+    },
+    {
+      "id": "rifle",
+      "label": "步枪",
+      "mag": 5,
+      "spread": 0.028,
+      "recoil": 0.12,
+      "cooldown": 0.38,
+      "damage_scale": 1.15
+    },
+    {
+      "id": "shotgun",
+      "label": "霰弹",
+      "mag": 4,
+      "spread": 0.18,
+      "recoil": 0.2,
+      "cooldown": 0.55,
+      "pellets": 5,
+      "damage_scale": 0.55
+    }
+  ],
+  "ranges": [
+    {
+      "id": "near",
+      "label": "近场",
+      "distance": 1,
+      "wind": 0,
+      "target_speed": 0.35
+    },
+    {
+      "id": "mid",
+      "label": "中场",
+      "distance": 1.5,
+      "wind": 0.1,
+      "target_speed": 0.55
+    },
+    {
+      "id": "far",
+      "label": "远场",
+      "distance": 2.1,
+      "wind": 0.2,
+      "target_speed": 0.75
+    }
+  ],
+  "scoring": {
+    "rings": [
+      {
+        "radius": 0.1,
+        "points": 10,
+        "label": "红心"
+      },
+      {
+        "radius": 0.22,
+        "points": 7,
+        "label": "内环"
+      },
+      {
+        "radius": 0.38,
+        "points": 4,
+        "label": "中环"
+      },
+      {
+        "radius": 0.55,
+        "points": 1,
+        "label": "外环"
+      }
+    ],
+    "miss": 0
+  },
+  "round": {
+    "seconds": 45,
+    "target_count": 8,
+    "spawn_gap": 1.4
+  }
+}

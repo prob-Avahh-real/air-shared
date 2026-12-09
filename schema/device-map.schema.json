@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://brynn.dev/schemas/wearable-protocol/device-map.schema.json",
+  "title": "Air wearable device map",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["name", "version", "description", "gestures"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^air-[a-z0-9-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instrument": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gestures": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/definitions/gestureGroup"
+      }
+    }
+  },
+  "definitions": {
+    "gestureGroup": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/definitions/gesture"
+      }
+    },
+    "gesture": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["action"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        },
+        "maps_to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "threshold_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "threshold": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "accel_spike": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "deadzone_deg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "throttle_frames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "range_deg": {
+          "$ref": "#/definitions/range"
+        },
+        "beta_range_deg": {
+          "$ref": "#/definitions/range"
+        },
+        "gamma_range_deg": {
+          "$ref": "#/definitions/range"
+        }
+      }
+    },
+    "range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "air-violin",
+  "version": "1.0.0",
+  "description": "空气小提琴手势与指板协议",
+  "tuning": "GDAE",
+  "open_strings": [
+    {
+      "id": "G",
+      "midi": 55,
+      "freq": 196,
+      "label": "G3"
+    },
+    {
+      "id": "D",
+      "midi": 62,
+      "freq": 293.66,
+      "label": "D4"
+    },
+    {
+      "id": "A",
+      "midi": 69,
+      "freq": 440,
+      "label": "A4"
+    },
+    {
+      "id": "E",
+      "midi": 76,
+      "freq": 659.25,
+      "label": "E5"
+    }
+  ],
+  "positions_semitones": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10,
+    12
+  ],
+  "gestures": {
+    "ring": {
+      "tilt_left": {
+        "action": "prev_string",
+        "threshold_deg": 5,
+        "throttle_frames": 8
+      },
+      "tilt_right": {
+        "action": "next_string",
+        "threshold_deg": 5,
+        "throttle_frames": 8
+      },
+      "tilt_up": {
+        "action": "prev_position",
+        "threshold_deg": 5,
+        "throttle_frames": 8
+      },
+      "tilt_down": {
+        "action": "next_position",
+        "threshold_deg": 5,
+        "throttle_frames": 8
+      },
+      "shake": {
+        "action": "toggle_vibrato",
+        "threshold_deg": 20,
+        "throttle_frames": 8
+      }
+    },
+    "cane": {
+      "swing": {
+        "action": "bow",
+        "threshold": 3,
+        "throttle_frames": 6
+      },
+      "tap": {
+        "action": "pizzicato",
+        "accel_spike": 8,
+        "throttle_frames": 6
+      }
+    },
+    "phone": {
+      "tilt_gamma": {
+        "action": "bow_velocity",
+        "note": "portrait left-right as bow energy"
+      },
+      "fingerboard_tap": {
+        "action": "select_note"
+      },
+      "bow_drag": {
+        "action": "bow"
+      }
+    }
+  }
+}

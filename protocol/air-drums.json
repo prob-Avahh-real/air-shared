@@ -1,0 +1,104 @@
+{
+  "name": "air-drums",
+  "version": "1.0.0",
+  "description": "空气架子鼓手势与鼓组协议",
+  "pads": [
+    "kick",
+    "snare",
+    "hihat",
+    "tom",
+    "crash",
+    "ride"
+  ],
+  "gestures": {
+    "ring": {
+      "tilt_left": {
+        "action": "prev_pad",
+        "threshold_deg": 5,
+        "throttle_frames": 8
+      },
+      "tilt_right": {
+        "action": "next_pad",
+        "threshold_deg": 5,
+        "throttle_frames": 8
+      },
+      "tilt_up": {
+        "action": "prev_kit",
+        "threshold_deg": 5,
+        "throttle_frames": 8
+      },
+      "tilt_down": {
+        "action": "next_kit",
+        "threshold_deg": 5,
+        "throttle_frames": 8
+      },
+      "shake": {
+        "action": "toggle_mute",
+        "threshold_deg": 20,
+        "throttle_frames": 8
+      }
+    },
+    "cane": {
+      "swing": {
+        "action": "hit",
+        "threshold": 3,
+        "throttle_frames": 6
+      },
+      "tap": {
+        "action": "hit_kick",
+        "accel_spike": 8,
+        "throttle_frames": 6
+      }
+    }
+  },
+  "kits": [
+    {
+      "id": "rock",
+      "label": "摇滚",
+      "pads": [
+        "kick",
+        "snare",
+        "hihat",
+        "tom",
+        "crash",
+        "ride"
+      ]
+    },
+    {
+      "id": "jazz",
+      "label": "爵士",
+      "pads": [
+        "kick",
+        "snare",
+        "hihat",
+        "tom",
+        "crash",
+        "ride"
+      ]
+    },
+    {
+      "id": "electro",
+      "label": "电子",
+      "pads": [
+        "kick",
+        "snare",
+        "hihat",
+        "tom",
+        "crash",
+        "ride"
+      ]
+    },
+    {
+      "id": "latin",
+      "label": "拉丁",
+      "pads": [
+        "kick",
+        "snare",
+        "hihat",
+        "tom",
+        "crash",
+        "ride"
+      ]
+    }
+  ]
+}
