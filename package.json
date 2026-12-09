@@ -1,8 +1,43 @@
 {
-  "name": "air-shared",
+  "name": "@brynn/wearable-protocol",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
+  "description": "Versioned ring, cane, watch, and BLE input protocol for air-* instruments. No app or UI coupling.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prob-Avahh-real/air-shared.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./browser": "./src/browser/wearable-input.js",
+    "./breath": "./breath-input.js",
+    "./schema": "./schema/device-map.schema.json",
+    "./protocol/*.json": "./protocol/*.json"
+  },
+  "files": [
+    "src",
+    "schema",
+    "protocol",
+    "breath-input.js",
+    "wearable-input.js",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "sync:wearable": "node ../../tools/sync-wearable-input.mjs"
+    "test": "node --test",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "verify": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "typescript": "^5.9.3"
   }
 }
